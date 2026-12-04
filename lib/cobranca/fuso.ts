@@ -1,6 +1,6 @@
 import type { Idioma } from "@/lib/i18n/idiomas";
 
-export const FUSO_PADRAO = "America/Sao_Paulo";
+export const FUSO_PADRAO = "Africa/Maputo";
 
 /**
  * Formatador de data no fuso da EMPRESA, não no do servidor (UTC numa VPS) nem

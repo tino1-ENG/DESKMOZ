@@ -11,7 +11,7 @@
 export const ESTADOS_DA_ASSINATURA = ["trial", "ativa", "em_atraso", "cancelada"] as const;
 export type EstadoDaAssinatura = (typeof ESTADOS_DA_ASSINATURA)[number];
 
-export const PROVEDORES_DE_COBRANCA = ["stripe", "asaas", "efi"] as const;
+export const PROVEDORES_DE_COBRANCA = ["paysuite", "stripe", "asaas", "efi"] as const;
 export type ProvedorDeCobranca = (typeof PROVEDORES_DE_COBRANCA)[number];
 
 export const MODOS = ["teste", "producao"] as const;
@@ -25,7 +25,7 @@ export type Intervalo = (typeof INTERVALOS)[number];
  * não tem moeda e só serve BRL, e o boleto da Stripe também é só BRL. Alargar =
  * alargar o CHECK no mesmo commit.
  */
-export const MOEDAS = ["BRL", "USD", "EUR"] as const;
+export const MOEDAS = ["MZN", "BRL", "USD", "EUR"] as const;
 /** As moedas que o Asaas cobra: plano fora delas é recusado na rota e no adaptador. */
 export const MOEDAS_DO_ASAAS: readonly Moeda[] = ["BRL"];
 /** As moedas que o Efi cobra: ele não tem moeda (só BRL), mesma régua do Asaas. */

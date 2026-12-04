@@ -45,7 +45,7 @@ interface Campos {
   teto_ia: string;
 }
 
-const VAZIO: Campos = { nome: "", preco: "", moeda: "BRL", intervalo: "mes", trial_dias: "14", max_assentos: "", max_canais: "", teto_ia: "" };
+const VAZIO: Campos = { nome: "", preco: "", moeda: "MZN", intervalo: "mes", trial_dias: "14", max_assentos: "", max_canais: "", teto_ia: "" };
 const AVISO_DE_CAMPOS =
   "Confira os campos do plano: preço a partir de 5,00 na moeda do plano, teste grátis de 0 a 90 dias e limites a partir de 1.";
 

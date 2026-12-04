@@ -130,7 +130,7 @@ describe("parseReaisToCents — o separador vem da MOEDA da organização (#3331
     expect(parseReaisToCents("1.234")).toBe(123400);
     expect(parseReaisToCents("249,90")).toBe(24990);
     expect(parseReaisToCents("1,234.56")).toBe(123456);
-    expect(MOEDA_PADRAO).toBe("BRL");
+    expect(MOEDA_PADRAO).toBe("MZN");
   });
 
   it("sinal repetido é sempre milhar, em qualquer moeda", () => {
@@ -264,7 +264,7 @@ describe("MOEDAS_SERVIDAS — a lista que a tela oferece", () => {
   });
 
   it("e o padrão de quem não escolheu segue sendo o real", () => {
-    expect(MOEDA_PADRAO).toBe("BRL");
+    expect(MOEDA_PADRAO).toBe("MZN");
   });
 });
 

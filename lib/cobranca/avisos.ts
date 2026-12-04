@@ -17,7 +17,7 @@ export interface TextoDoAviso {
   readonly severidade: "info" | "warn" | "critical";
 }
 
-const FUSO_PADRAO = "America/Sao_Paulo";
+const FUSO_PADRAO = "Africa/Maputo";
 
 /** "05/10" no fuso da empresa. Fuso ilegível gravado na org cai no padrão (RangeError do Intl). */
 export function diaEMes(data: Date, idioma: Idioma, fuso: string | null): string {

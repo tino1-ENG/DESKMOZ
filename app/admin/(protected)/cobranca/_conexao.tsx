@@ -66,13 +66,14 @@ export function ConexaoDaCobranca({
   const t = useT();
   const router = useRouter();
   const [escolhido, setEscolhido] = useState<ProvedorDeCobranca>(
-    provedor === "asaas" || provedor === "efi" ? provedor : "stripe",
+    provedor === "asaas" || provedor === "efi" || provedor === "stripe" ? provedor : "paysuite",
   );
   const [chave, setChave] = useState("");
   const [ocupado, setOcupado] = useState(false);
   const [aPublicar, setAPublicar] = useState<number | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [manual, setManual] = useState<AvisoManual | null>(null);
+  const paysuite = escolhido === "paysuite";
   const asaas = escolhido === "asaas";
   const efi = escolhido === "efi";
   // ponytail: o último segmento é o provedor (`urlDoWebhookDaCobranca`); trocá-lo aqui evita levar o env do servidor à tela.
@@ -138,13 +139,22 @@ export function ConexaoDaCobranca({
           id="provedor"
           className="h-9 rounded-md border bg-background px-2 text-sm"
           value={escolhido}
-          onChange={(e) => setEscolhido(e.target.value === "asaas" || e.target.value === "efi" ? e.target.value : "stripe")}
+          onChange={(e) => {
+            const v = e.target.value;
+            setEscolhido(v === "asaas" || v === "efi" || v === "stripe" ? v : "paysuite");
+          }}
         >
+          <option value="paysuite">PaySuite Moçambique (M-Pesa, e-Mola, mKesh)</option>
           <option value="stripe">Stripe</option>
           <option value="asaas">Asaas</option>
           <option value="efi">Efi Bank</option>
         </select>
         <ul className="space-y-1 pt-1 text-sm text-muted-foreground">
+          <li>
+            <span className="font-medium text-foreground">PaySuite Moçambique</span>
+            {" — "}
+            {t("recebe pagamentos em Meticais (MZN) via M-Pesa, e-Mola, mKesh, Ponto24 e cartões. Recomendado para Moçambique.")}
+          </li>
           <li>
             <span className="font-medium text-foreground">Asaas</span>
             {" — "}
@@ -163,17 +173,21 @@ export function ConexaoDaCobranca({
         </ul>
       </div>
       <div className="space-y-1">
-        <Label htmlFor="chave-secreta">{asaas ? t("Chave de API do Asaas") : efi ? t("Credencial do Efi") : t("Chave secreta")}</Label>
+        <Label htmlFor="chave-secreta">
+          {paysuite ? t("Chave de API do PaySuite") : asaas ? t("Chave de API do Asaas") : efi ? t("Credencial do Efi") : t("Chave secreta")}
+        </Label>
         <Input
           id="chave-secreta"
           type="password"
           autoComplete="off"
           value={chave}
           onChange={(e) => setChave(e.target.value)}
-          placeholder={asaas ? "$aact_hmlg_…" : efi ? "teste:client_id:client_secret" : "sk_test_… / rk_test_…"}
+          placeholder={paysuite ? "test_… / live_…" : asaas ? "$aact_hmlg_…" : efi ? "teste:client_id:client_secret" : "sk_test_… / rk_test_…"}
         />
         <p className="text-xs text-muted-foreground">
-          {asaas
+          {paysuite
+            ? t("No PaySuite (paysuite.tech): painel da empresa › Chaves de API. Comece com uma chave de teste (test_…) e troque pela de produção quando validar o M-Pesa/e-Mola.")
+            : asaas
             ? t("No Asaas: menu Integrações › Chaves de API. Comece pela conta de sandbox do Asaas; troque pela chave de produção quando a compra de teste der certo.")
             : efi
               ? t("No Efi: Aplicações › sua aplicação › API de Cobranças. Cole no formato ambiente:client_id:client_secret (ambiente = teste ou producao). Homologação e produção são pares DIFERENTES de chaves.")

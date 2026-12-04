@@ -497,11 +497,11 @@ export function formatSomaPorMoeda(
  * `LOCALE_DA_MOEDA_SEM_PAIS`): sem a exceção, `formatCents(24990, "EUR")`
  * sairia `€249.90`, e a varredura de degradação deixaria passar.
  */
-export const MOEDAS_SERVIDAS = ["AOA", "BRL", "EUR", "MXN", "USD"] as const;
+export const MOEDAS_SERVIDAS = ["AOA", "BRL", "EUR", "MXN", "MZN", "USD"] as const;
 export type MoedaServida = (typeof MOEDAS_SERVIDAS)[number];
 
 /** O que o `default` da coluna grava quando ninguém escolheu. */
-export const MOEDA_PADRAO: MoedaServida = "BRL";
+export const MOEDA_PADRAO: MoedaServida = "MZN";
 
 /**
  * A moeda guardada, se o produto souber servi-la — senão, o padrão.

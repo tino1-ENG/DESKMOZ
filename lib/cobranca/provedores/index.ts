@@ -16,6 +16,7 @@ import { env } from "@/lib/env";
 
 import { criarAdaptadorAsaas, modoDaChaveAsaas } from "./asaas";
 import { criarAdaptadorEfi, modoDaChaveEfi } from "./efi";
+import { criarAdaptadorPaysuite, modoDaChavePaysuite } from "./paysuite";
 import { baseDeTesteDaCobranca } from "./base-de-teste";
 import type { AdaptadorDeCobranca, Modo, ProvedorDeCobranca } from "./contrato";
 import { criarAdaptadorStripe, marcaDaInstalacao, modoDaChaveStripe } from "./stripe";
@@ -34,6 +35,13 @@ export function adaptador(id: ProvedorDeCobranca, opcoes: OpcoesDoAdaptador = {}
     marca: marcaDaInstalacao(env.NEXT_PUBLIC_APP_URL ?? ""),
   };
   switch (id) {
+    case "paysuite":
+      return criarAdaptadorPaysuite({
+        ...comum,
+        baseUrl: teste === null ? undefined : teste,
+        urlPublica: env.NEXT_PUBLIC_APP_URL ?? null,
+        lerSegredo: () => segredoDoWebhook(id),
+      });
     case "stripe":
       return criarAdaptadorStripe({ ...comum, baseUrl: teste === null ? undefined : `${teste}/v1` });
     case "asaas":
@@ -57,6 +65,7 @@ export function adaptador(id: ProvedorDeCobranca, opcoes: OpcoesDoAdaptador = {}
 export async function modoDoProvedor(id: ProvedorDeCobranca): Promise<Modo | null> {
   const chave = await chaveDoProvedor(id);
   if (chave === null) return null;
+  if (id === "paysuite") return modoDaChavePaysuite(chave);
   if (id === "stripe") return modoDaChaveStripe(chave);
   return id === "efi" ? modoDaChaveEfi(chave) : modoDaChaveAsaas(chave);
 }

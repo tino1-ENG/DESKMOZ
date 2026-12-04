@@ -288,8 +288,8 @@ export interface PerfilDoPais {
   padroesDePii: readonly PadraoDePiiDoPais[];
 }
 
-/** Brasil é o país de quem já instalou: `null` na coluna vale este perfil. */
-export const PAIS_PADRAO: CodigoDePais = "BR";
+/** Moçambique é o país padrão desta instalação: `null` na coluna vale este perfil. */
+export const PAIS_PADRAO: CodigoDePais = "MZ";
 
 /**
  * O mod-11 da Receita Federal — a regra brasileira, e a única do repositório
@@ -495,7 +495,66 @@ const PERFIL_PT: PerfilDoPais = {
  * Exportado mutável de propósito: os testes de tabela registram um país
  * sintético para provar o mecanismo sem publicar citação não revisada.
  */
+const DOCUMENTO_MZ: DocumentoDoTitular = {
+  rotulo: "NUIT",
+  exemplo: "123 456 789",
+  regra: "9 dígitos numéricos (NUIT — Autoridade Tributária de Moçambique)",
+  mensagemInvalido: "NUIT inválido (deve ter 9 dígitos)",
+  confereDigito: false,
+  apelidosDoCabecalho: ["nuit", "contribuinte"],
+  valida: (valor) => /^\d{9}$/.test(valor.replace(/\D/g, "")),
+  normaliza: (valor) => valor.replace(/\D/g, ""),
+};
+
+const PERFIL_MZ: PerfilDoPais = {
+  codigo: "MZ",
+  nome: "Moçambique",
+  documento: DOCUMENTO_MZ,
+  empresa: {
+    rotuloNomeLegal: "Denominação social",
+    rotuloNumero: "NUIT",
+  },
+  telefoneExemplo: "+258841234567",
+  idioma: "pt-MZ",
+  fusoDoSugerido: "Africa/Maputo",
+  lei: {
+    nome: "Lei das Transacções Electrónicas",
+    numero: "Lei n.º 3/2017",
+    artigo: "art. 71.º CRM / LTE",
+    revisada: true,
+    revisadaPorIa: true,
+    rotuloNoDocumento: "Direito exercido",
+  },
+  papel: {
+    controlador: "Responsável pelo tratamento",
+    encarregado: "Encarregado de dados",
+  },
+  autoridadeDeSupervisao: {
+    nome: "Instituto Nacional de Tecnologias de Informação e Comunicação (INTIC)",
+    site: "https://www.intic.gov.mz",
+  },
+  calendario: {
+    feriados: [],
+    rotulo: "feriados nacionais moçambicanos",
+  },
+  padroesDePii: [
+    {
+      tipo: "telefoneMZ",
+      marcador: "[TELEFONE]",
+      fonte: "\\+258[\\s.-]?8[2-7]\\d{7}",
+      naoCobre: "número nacional de 9 dígitos sem o indicativo `+258`",
+    },
+    {
+      tipo: "nuit",
+      marcador: "[NUIT]",
+      fonte: "\\b(?:NUIT\\s?)?\\d{3}[ .]?\\d{3}[ .]?\\d{3}\\b",
+      naoCobre: "NUIT com menos de 9 dígitos",
+    },
+  ],
+};
+
 export const PERFIS_DO_PAIS: Record<CodigoDePais, PerfilDoPais> = {
+  MZ: PERFIL_MZ,
   BR: PERFIL_BR,
   PT: PERFIL_PT,
 };
